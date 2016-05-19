@@ -6,3 +6,5 @@
 * Messages
 * Contacts
 
+###Client
+* Russian & English l10n
