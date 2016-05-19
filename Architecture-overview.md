@@ -7,14 +7,16 @@ The token contains information confirming the user's rights to perform actions a
 
 #### JSON requests and replies (in case of success*) 
  * _**Authorization and registration**_  
-`{ "request":"_property*_" , "login":"_login_" , "password":"_password_" }`  
+`{ "request":"property*" , "login":"_login_" , "password":"_password_" }`  
 
 **_property:_**  
->1. Authorization  
->2. Registration  
+>1. Authorization:  
+>In case of correct data, the response contains the session token  
+>2. Registration:  
+>Does not return any data
   
 **reply:**  
-session = `{ "uid":"_Nil_" , "session_key":"_key_" }` 
+session = `{ "uid":"_uid_" , "session_key":"_key_" }` 
 
 ***
 
@@ -24,18 +26,22 @@ session = `{ "uid":"_Nil_" , "session_key":"_key_" }`
 ***
 
 * _**The master data request**_  
-`{ "request":"_get_data_" , "session":{"uid":"_uid_" , "session_key":"_cookie_" } }`
+
+>To start , the client should ask the server for some data  
+_*currently, the client data:friends list_  
+
+`{ "request":"get_data" , "session":{"uid":"_uid_" , "session_key":"_cookie_" } }`
 
 **reply:**  
-`{ "contacts":{"friend_login":"login", "friend_uid":"uid", "status":"[1, 2, 3]"} , "settings":[] }` 
+`{ "contacts":{"friend_login":"_login_", "friend_uid":"_uid_", "status":"[1, 2, 3]"} , "settings":[] }` 
 
 ***
 
 * _**Add contact**_  
-`{ "request":"add_contact_request" , "login":”Nil” , “session”:{} }` 
+`{ "request":"add_contact_request" , "login":”_login_” , “session”:{} }` 
 
 **reply:**  
-`{ "uid":"uid" , "status":”[1, 2, 3]” , “session”:{} } `
+`{ "uid":"_uid_" , "status":”[1, 2, 3]” , “session”:{} } `
 
 **_statuses:_**  
 >UNREPLIED = (int) 0  
@@ -44,7 +50,6 @@ session = `{ "uid":"_Nil_" , "session_key":"_key_" }`
 
 ***
 
-
 * _**Confirm add a contact**_  
 _will be implemented_...
 
@@ -52,14 +57,18 @@ _will be implemented_...
 
 
 * _**Delete contact**_  
-`{ "request":"del_contact" , "login":"login" }` 
+`{ "request":"del_contact" , "login":"_login_" }` 
 
 ***
 
 
 * _**Send a message**_  
-`{ "request":"send_msg" , "to_uid":"uid" , "msg":"text" , “session”:{...} }` 
 
+> You can send a message only to your friend  
+
+`{ "request":"send_msg" , "to_uid":"_uid_" , "msg":"_text_" , “session”:{...} }` 
+
+***
 
 \* - success:
 > reply status code = 200  
