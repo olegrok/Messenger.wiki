@@ -1,0 +1,1 @@
+![Client UML diagram](http://s020.radikal.ru/i701/1605/ac/4558ed2d543e.jpg)
