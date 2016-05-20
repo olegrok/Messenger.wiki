@@ -8,3 +8,5 @@
 
 ###Client
 * Russian & English l10n
+* Search contacts
+* Search messages 
