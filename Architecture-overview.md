@@ -4,6 +4,13 @@
 * To work with the server, each client must get a session token.
 The token contains information confirming the user's rights to perform actions associated with the account. Without authentication you have opportunity to registration and authorization.
 
+### Commands
+* Authorization
+* Registration
+* Logout
+* Add contact
+* Delete contact
+* Send a message
 
 #### JSON requests and replies (in case of success*) 
  * _**Authorization and registration**_  
